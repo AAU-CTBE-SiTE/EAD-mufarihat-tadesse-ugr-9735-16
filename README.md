@@ -1,47 +1,24 @@
-# LAB 9 : Spring Boot Microservices
+# LAB 10 : Spring AI & Ollama Integration
 
-A simple microservices project built with Spring Boot, demonstrating communication between two independent services using **RestClient**.
+This project integrates **Spring AI with Ollama** to provide an AI-powered customer assistant.
 
-## Services
+### Features
+- Uses Ollama to run a local Large Language Model (LLM).
+- Integrates Spring AI for communication with the AI model.
+- Retrieves customer and order information from the existing microservices.
+- Answers user questions using relevant customer and order data.
 
-### 1. Customer Service
+### How It Works
+1. The user sends a question along with a customer ID.
+2. The AI service retrieves the relevant customer and order information from the respective microservices.
+3. Spring AI sends the contextual information to Ollama.
+4. Ollama generates a response based on the provided information.
 
-- Port: `8080`
-- Database: MongoDB
-- Manages customer information (ID, name, and email).
-- Supports CRUD operations.
-
-### 2. Order Service
-
-- Port: `8081`
-- Database: MySQL
-- Uses Spring Data JPA.
-- Manages customer orders.
-- Communicates with Customer Service using `RestClient`.
-- Retrieves customer information using customer ID.
-
-## Technologies Used
-
-- Java
-- Spring Boot
-- Spring Data MongoDB
-- Spring Data JPA
-- MySQL
-- MongoDB
+### Technologies
+- Java & Spring Boot
+- Spring AI
+- Ollama
 - REST APIs
-- RestClient
-- Maven
-- Postman
+- Customer Service & Order Service
 
-## Running the Project
-
-1. Start MongoDB and MySQL.
-2. Configure database credentials in each service's `application.properties` with your own MySQL password.
-3. Run Customer Service on port `8080`.
-4. Run Order Service on port `8081`.
-5. Test the endpoints using Postman.
-
-## Key Concept
-
-The project demonstrates microservices architecture, where two independent services use separate databases and communicate through REST APIs using Spring's `RestClient`.
-
+**Note:** Ollama must be running locally with the configured language model before using the AI assistant.
