@@ -22,3 +22,10 @@ This project integrates **Spring AI with Ollama** to provide an AI-powered custo
 - Customer Service & Order Service
 
 **Note:** Ollama must be running locally with the configured language model before using the AI assistant.
+
+### Concept Explanation
+
+**ChatModel** An abstraction representing a chat language model.
+**OllamaChatModel** Spring AI's implementation that communicates with models running through Ollama.
+**ChatClient** A higher-level API that makes interacting with chat models easier using a fluent interface.
+**Spring Boot auto configuration** Automatically configures required Spring AI components, including the Ollama model and ChatClient builder, based on dependencies and properties.
